@@ -6,7 +6,7 @@ export const loginUser = createAsyncThunk(
     async (credentials, { rejectWithValue }) => {
         try {
             const response = await axios.post('https://dummyjson.com/auth/login', credentials);
-            localStorage.setItem('token', response.data.token);
+            localStorage.setItem('token', response.data.accessToken);
             localStorage.setItem('user', JSON.stringify(response.data));
             return response.data;
         } catch (error) {
@@ -58,7 +58,7 @@ const authSlice = createSlice({
             .addCase(loginUser.fulfilled, (state, action) => {
                 state.loading = false;
                 state.user = action.payload;
-                state.token = action.payload.token;
+                state.token = action.payload.accessToken;
             })
             .addCase(loginUser.rejected, (state, action) => {
                 state.loading = false;
